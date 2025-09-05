@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>منصة كورسات مجانية | Your Academy</title>
+
+  <!-- Font / Icons -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root{
+      --brand:#ff4d6d;
+      --muted:#6b7280;
+      --card:#ffffff;
+      --bg:#f6f7fb;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:var(--bg); color:#111}
+    a{color:var(--brand); text-decoration:none}
+    header{
+      background: linear-gradient(90deg,#fff0f5 0%, #fff 100%);
+      padding:18px 24px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.04);
+      position:sticky; top:0; z-index:999;
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+    }
+    .brand {display:flex; align-items:center; gap:12px}
+    .brand .logo {width:44px; height:44px; border-radius:8px; background:var(--brand); display:flex; align-items:center; justify-content:center; color:white; font-weight:700}
+    nav ul{display:flex; gap:14px; list-style:none; margin:0; padding:0; align-items:center}
+    nav ul li a{padding:8px 10px; border-radius:8px; font-weight:600}
+    nav ul li a:hover{background:rgba(255,77,109,0.08)}
+    .container{max-width:1100px; margin:28px auto; padding:0 16px}
+
+    /* Hero */
+    .hero{
+      display:flex; gap:24px; align-items:center; justify-content:space-between;
+      background:linear-gradient(180deg, rgba(255,77,109,0.06), transparent);
+      padding:28px; border-radius:12px;
+    }
+    .hero-left h1{margin:0; font-size:28px}
+    .hero-left p{color:var(--muted); margin:10px 0 0}
+    .hero-right img{width:220px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+    /* Courses grid */
+    .grid{display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:18px; margin-top:22px}
+    .card{
+      background:var(--card); padding:14px; border-radius:12px; box-shadow:0 6px 18px rgba(18,24,31,0.04);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .card .thumb{height:140px; border-radius:10px; overflow:hidden}
+    .card .thumb img{width:100%; height:100%; object-fit:cover; display:block}
+    .card h3{margin:0; font-size:18px}
+    .meta{color:var(--muted); font-size:14px}
+    .card .actions{margin-top:auto; display:flex; gap:8px; align-items:center}
+    .btn{
+      background:var(--brand); color:white; border:none; padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:600;
+    }
+    .btn.secondary{background:transparent; color:var(--brand); border:1px solid rgba(255,77,109,0.12)}
+
+    /* modal */
+    .overlay{position:fixed; inset:0; background:rgba(0,0,0,0.4); display:none; align-items:center; justify-content:center; z-index:2000}
+    .modal{background:white; width:92%; max-width:900px; padding:18px; border-radius:12px; box-shadow:0 10px 30px rgba(2,6,23,0.2); max-height:90vh; overflow:auto}
+    .modal .row{display:flex; gap:18px; align-items:flex-start}
+    .modal .row .left{flex:1}
+    .modal .row .right{width:320px}
+    .close-btn{background:transparent; border:0; font-size:20px; cursor:pointer; color:var(--muted)}
+
+    /* form */
+    form input, form textarea{width:100%; padding:10px; border-radius:8px; border:1px solid #e6e9ef; font-size:14px; margin-bottom:10px}
+    form button{display:inline-block}
+
+    /* responsive tweaks */
+    @media (max-width:720px){
+      .hero{flex-direction:column; align-items:flex-start}
+      .modal .row{flex-direction:column}
+      .modal .row .right{width:100%}
+    }
+
+    /* footer */
+    footer{margin-top:30px; text-align:center; color:var(--muted); padding:30px 0}
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">FA</div>
+      <div>
+        <div style="font-weight:700">Your Academy</div>
+        <div style="font-size:12px;color:var(--muted)">كورسات مجانية بلغة HTML / CSS</div>
+      </div>
+    </div>
+
+    <nav>
+      <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#courses">الكورسات</a></li>
+        <li><a href="#contact">تواصل</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h1>تعلم تصميم صفحات الويب بـ HTML & CSS مجانًا</h1>
+        <p>سلسلة دورات مخصصة للمبتدئين: من الأساسيات لحد بناء صفحات حقيقية تقدر تشتري بيها أول عميل.</p>
+      </div>
+      <div class="hero-right">
+        <img src="https://picsum.photos/420/300?random=1" alt="hero">
+      </div>
+    </section>
+
+    <section id="courses" style="margin-top:18px">
+      <h2 style="color:var(--brand)">الكورسات المتاحة</h2>
+
+      <div class="grid" id="coursesGrid">
+        <!-- Course cards rendered by JS (see below). -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Details modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px">
+        <h3 id="modalTitle">تفاصيل الكورس</h3>
+        <button class="close-btn" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="row">
+        <div class="left">
+          <div id="modalThumb" style="border-radius:10px; overflow:hidden; height:220px; margin-bottom:12px"><img src="" alt="" style="width:100%; height:100%; object-fit:cover"></div>
+          <p id="modalDesc" style="color:var(--muted)"></p>
+
+          <div style="margin-top:12px">
+            <h4>فيديو تمهيدي</h4>
+            <div id="modalVideo">
+              <!-- Embedded video (YouTube iframe or <video>) -->
+            </div>
+          </div>
+        </div>
+
+        <div class="right">
+          <h4>سجل الآن</h4>
+          <!-- Formspree example: رجّب الرابط الخاص بيك بعد التسجيل في Formspree -->
+          <form id="signupForm" action="https://formspree.io/f/YOUR_ID" method="POST">
+            <input name="course" id="formCourse" readonly>
+            <input type="text" name="name" placeholder="الاسم الكامل" required>
+            <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+            <input type="tel" name="phone" placeholder="رقم الهاتف (اختياري)">
+            <button class="btn" type="submit">أرسل التسجيل</button>
+            <button class="btn secondary" type="button" onclick="closeModal()">إغلاق</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2025 Your Academy — كورسات مجانية باللغة العربية
+  </footer>
+
+  <script>
+    // بيانات كورسات كمثال — عيّن كل كورس: id,title,thumb,desc,video (YouTube embed or local)
+    const courses = [
+      {
+        id: 'html-basics',
+        title: 'مقدمة في HTML',
+        thumb: 'https://picsum.photos/seed/html/600/400',
+        desc: 'أساسيات عناصر HTML، البنية، والـ tags المهمة.',
+        videoEmbed: '<iframe width="100%" height="200" src="https://teracourses.com/en/course/html-course15" title="YouTube video" frameborder="0" allowfullscreen></iframe>'
+      },
+      {
+        id: 'css-basics',
+        title: 'مقدمة في CSS',
+        thumb: 'https://picsum.photos/seed/css/600/400',
+        desc: 'التنسيق بالألوان، الخطوط، Box Model، واستخدام Flexbox و Grid.',
+        videoEmbed: '<iframe width="100%" height="200" src="https://www.youtube.com/embed/JJSoEo8JSnc" title="YouTube video" frameborder="0" allowfullscreen></iframe>'
+      },
+      {
+        id: 'landing-project',
+        title: 'بناء صفحة هبوط من الصفر',
+        thumb: 'https://picsum.photos/seed/landing/600/400',
+        desc: 'تطبيق عملي: تصميم صفحة هبوط responsive باستخدام HTML & CSS.',
+        videoEmbed: '<iframe width="100%" height="200" src="https://www.youtube.com/embed/UB1O30fR-EE" title="YouTube video" frameborder="0" allowfullscreen></iframe>'
+      }
+    ];
+
+    // render
+    const grid = document.getElementById('coursesGrid');
+    courses.forEach(c=>{
+      const div = document.createElement('div');
+      div.className='card';
+      div.innerHTML = `
+        <div class="thumb"><img src="${c.thumb}" alt="${c.title}"></div>
+        <h3>${c.title}</h3>
+        <div class="meta">${c.desc.substring(0,70)}...</div>
+        <div class="actions">
+          <button class="btn" onclick="openModal('${c.id}')">شاهد & سجل</button>
+          <a class="btn secondary" href="${'#'}" onclick="alert('ضع رابط مشاهدة الكورس أو ملفه هنا')">شاهد المحتوى</a>
+        </div>
+      `;
+      grid.appendChild(div);
+    });
+
+    // modal logic
+    const overlay = document.getElementById('overlay');
+    const modalThumb = document.getElementById('modalThumb').querySelector('img');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalVideo = document.getElementById('modalVideo');
+    const formCourse = document.getElementById('formCourse');
+
+    function openModal(id){
+      const course = courses.find(c=>c.id===id);
+      if(!course) return;
+      document.getElementById('modalTitle').textContent = course.title;
+      modalThumb.src = course.thumb;
+      modalDesc.textContent = course.desc;
+      modalVideo.innerHTML = course.videoEmbed;
+      formCourse.value = course.title;
+      overlay.style.display='flex';
+      document.body.style.overflow='hidden';
+    }
+
+    function closeModal(){
+      overlay.style.display='none';
+      modalVideo.innerHTML = '';
+      document.body.style.overflow='';
+    }
+
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    overlay.addEventListener('click',(e)=>{
+      if(e.target===overlay) closeModal();
+    });
+
+    // تحذير: ضع رابط Formspree صالح في action لتصلك التسجيلات
+  </script>
+</body>
+</html>
